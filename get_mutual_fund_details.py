@@ -14,6 +14,8 @@ from selenium.webdriver.support import expected_conditions as EC
 from webdriver_manager.chrome import ChromeDriverManager
 import re
 
+AUM_PATTERN = re.compile(r'(?:₹\s?)?[\d,.]+\s*cr', re.IGNORECASE)
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -185,7 +187,7 @@ class FundScraper:
                     if "fund size" in norm_text:
                         # Extract part after fund size
                         after_label = norm_text.split("fund size")[1]
-                        match = re.search(r'(?:₹\s?)?[\d,.]+\s*cr', after_label, re.IGNORECASE)
+                        match = AUM_PATTERN.search(after_label)
                         if match:
                             val = match.group(0)
                             # Normalize: remove ₹, Cr, CR, space
